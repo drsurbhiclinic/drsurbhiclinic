@@ -5,6 +5,7 @@ import About from './About.js'
 import ServicesPage from './ServicesPage.js'
 import Stories from './Stories.js'
 import Contact from './Contact.js'
+import PageTitle from './PageTitle.js'
 import {BrowserRouter as Router, Route, Routes} from 'react-router-dom';
 import { useEffect } from 'react'
 import Appointment from './Appointment.js'
@@ -19,8 +20,9 @@ function App() {
 }, []);
   return (
     <>
-    <Navbar/>
     <Router>
+      <Navbar/>
+      <PageTitle />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="home" element={<Home/>} />
