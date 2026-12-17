@@ -4,6 +4,7 @@ import Home from './Home.js'
 import About from './About.js'
 import ServicesPage from './ServicesPage.js'
 import Stories from './Stories.js'
+import StoryDetail from './StoryDetail.js'
 import Contact from './Contact.js'
 import PageTitle from './PageTitle.js'
 import {BrowserRouter as Router, Route, Routes} from 'react-router-dom';
@@ -29,6 +30,7 @@ function App() {
         <Route path="about" element={<About/>}/>
         <Route path="services" element={<ServicesPage/>}/>
         <Route path="stories" element={<Stories/>}/>
+        <Route path="stories/:slug" element={<StoryDetail/>}/>
         <Route path="contact" element={<Contact/>} />
         <Route path="appointment" element={<Appointment/>} />
       </Routes>

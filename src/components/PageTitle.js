@@ -15,7 +15,11 @@ function PageTitle() {
         '/appointment': 'Book an Appointment | Dr. Surbhi Rustagi',
     };
 
-    document.title = titles[location.pathname] || 'Dr. Surbhi Rustagi | Gynaecologist';
+    if (location.pathname === '/stories/severe-endometriosis-avoiding-hysterectomy') {
+      document.title = 'Severe Endometriosis Case Study: Avoiding Hysterectomy & Ending Pain | Dr. Surbhi';
+    } else {
+      document.title = titles[location.pathname] || 'Dr. Surbhi Rustagi | Gynaecologist';
+    }
   }, [location.pathname]);
 
   return null;

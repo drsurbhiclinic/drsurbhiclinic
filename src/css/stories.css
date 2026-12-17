@@ -1,0 +1,16 @@
+.patient-story-card .entry-img {
+  max-height: none;
+  margin: 0 0 20px 0;
+  text-align: center;
+  display: block;
+}
+
+.patient-story-card .entry-img img {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 260px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(60, 65, 51, 0.15);
+}
