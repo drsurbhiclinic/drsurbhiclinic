@@ -1,7 +1,7 @@
 import React from 'react';
 import '../css/calendar.css';
 
-function Calendar({selectedDate, setSelectedDate}) {
+function Calendar({selectedDate, setSelectedDate, allowSunday}) {
   let now = new Date()
   const today = new Date(now.setHours(0,0,0,0))
 
@@ -10,9 +10,9 @@ function Calendar({selectedDate, setSelectedDate}) {
 
   const handleDateClick = (day) => {
     let date = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), day);
-    if (date.getDay() !== 0 && date > today) { // Ensure it's not Sunday (0 is Sunday)
+    if ((allowSunday || date.getDay() !== 0) && date > today) { // Sunday is disabled unless allowSunday is set
         setSelectedDate(date);
-    }    
+    }
   };
 
   const isMonthGreaterThanToday = today.getYear() < selectedDate.getYear() || (today.getYear() === selectedDate.getYear() && today.getMonth() < selectedDate.getMonth())
@@ -49,7 +49,7 @@ function Calendar({selectedDate, setSelectedDate}) {
           const dateOfTheMonth = new Date(year, month, dayOfTheMonth)
           const isSelected = selectedDate.getTime() === dateOfTheMonth.getTime()
           
-          const isSunday = dateOfTheMonth.getDay() === 0;
+          const isSunday = !allowSunday && dateOfTheMonth.getDay() === 0;
 
           return (
             <div

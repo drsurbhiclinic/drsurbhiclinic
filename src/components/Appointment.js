@@ -13,6 +13,28 @@ function Appointment() {
     const[patientName, setPatientName] = useState("");
     const[patientNameError, setPatientNameError] = useState("")
     const[timeSlotError, setTimeSlotError] = useState("")
+    const[problemDescription, setProblemDescription] = useState("");
+
+    const ONLINE_CONSULTATION = 'Online Consultation';
+
+    const formatTime = (hour, minute) => {
+        const period = hour < 12 ? 'AM' : 'PM';
+        let hour12 = hour % 12;
+        if (hour12 === 0) hour12 = 12;
+        return `${String(hour12).padStart(2, '0')}:${String(minute).padStart(2, '0')} ${period}`;
+    }
+
+    const generateHalfHourSlots = (startHour, endHour) => {
+        const slots = [];
+        for (let h = startHour; h < endHour; h++) {
+            for (let m = 0; m < 60; m += 30) {
+                let endH = h, endM = m + 30;
+                if (endM === 60) { endM = 0; endH += 1; }
+                slots.push(`${formatTime(h, m)} - ${formatTime(endH, endM)}`);
+            }
+        }
+        return slots;
+    }
 
     const clinicTimeSlots = {
         'Palam': [
@@ -24,18 +46,24 @@ function Appointment() {
             "06:00 PM - 07:00 PM",
             "07:00 PM - 08:00 PM",
         ],
-        'Dwarka sector-21': ["9:00 a.m. to 10:00 a.m."]
+        'Dwarka sector-21': ["9:00 a.m. to 10:00 a.m."],
+        [ONLINE_CONSULTATION]: generateHalfHourSlots(10, 22)
     }
 
     const clearErrors = () => {
         setPatientNameError("")
         setTimeSlotError("")
     }
-        
+
     const handleClinicChange = (clinicLocation) => {
         setSelectedClinicLocation(clinicLocation)
         setSelectedTimeSlot("")
         clearErrors()
+        if (clinicLocation !== ONLINE_CONSULTATION && selectedDate.getDay() === 0) {
+            const nextDay = new Date(selectedDate)
+            nextDay.setDate(nextDay.getDate() + 1)
+            setSelectedDate(nextDay)
+        }
     }
 
     const handleNameChange = (e) => {
@@ -57,7 +85,14 @@ function Appointment() {
             newErrors.patientName = "Patient Name is required" 
         }
         if(newErrors.patientName === "" && newErrors.timeSlot === "") {
-            var message = `Hi Dr Surbhi,%0A%0AMy name is ${patientName} and I would like to make an appointment at your clinic in ${selectedClinicLocation} for the time slot ${selectedTimeSlot} on ${selectedDate.toDateString()}.%0APlease confirm your availability for this time slot.%0A%0AThanks`
+            const titleLine = selectedClinicLocation === ONLINE_CONSULTATION
+                ? '*New Online Consultation Request*'
+                : '*New Appointment Request*'
+            const appointmentLine = selectedClinicLocation === ONLINE_CONSULTATION
+                ? `My name is ${patientName} and I would like to book an online consultation for the time slot ${selectedTimeSlot} on ${selectedDate.toDateString()}.`
+                : `My name is ${patientName} and I would like to make an appointment at your clinic in ${selectedClinicLocation} for the time slot ${selectedTimeSlot} on ${selectedDate.toDateString()}.`
+            const problemLine = problemDescription.trim() !== "" ? `%0AMy problem: ${problemDescription.trim()}.` : ''
+            var message = `${titleLine}%0A%0AHi Dr Surbhi,%0A%0A${appointmentLine}${problemLine}%0APlease confirm your availability for this time slot.%0A%0AThanks`
             window.open(`https://wa.me/${Constants.PHONE}?text=${message}`, '_blank')
         } else {
             setPatientNameError(newErrors.patientName)
@@ -67,13 +102,13 @@ function Appointment() {
     
     return (
         <main id="main">
-            <MetaDecorator title="Dr Surbhi Clinic - Appointment" description="Book an appointment with Dr Surbhi at the Palam Clinic Mon - Sat 11:00 a.m to 3 p.m and 5:00 p.m. to 9:00 p.m. and at Dwarka Clinic Mon - Sat 9:00 a.m. to 10 a.m."/>
+            <MetaDecorator title="Dr Surbhi Clinic - Appointment" description="Book an appointment with Dr Surbhi at the Palam Clinic Mon - Sat 11:00 a.m to 3 p.m and 5:00 p.m. to 9:00 p.m., at Dwarka Clinic Mon - Sat 9:00 a.m. to 10 a.m., or book a 30-minute online consultation any day from 10 a.m. to 10 p.m."/>
             {/* ======= Breadcrumbs ======= */}
             <section id="breadcrumbs" className="breadcrumbs">
                 <div className="breadcrumb-hero">
                     <div className="container">
                         <div className="breadcrumb-hero">
-                        <h2>Make an Appointment through WhatsApp</h2><br/>
+                        <h2>Make an Appointment or Book an Online Consultation through WhatsApp</h2><br/>
                         <div className="row">
                             <div className="col-md-6">
                                 <p><b>321, Naval Technical Officers' CGHS Ltd, Dwarka sector 21, Delhi - 11007</b></p>
@@ -83,7 +118,7 @@ function Appointment() {
                             <div className='col-md-6'>
                                 <p><b> D-116 Raj Nagar-2, Palam Colony, Delhi 110077 </b></p>
                                 <p><i>Monday to Saturday</i></p>
-                                <p>11:00 a.m. to 3:00 p.m. AND 5:00 p.m. to 8:00 p.m.</p>
+                                <p>12:00 a.m. to 3:00 p.m. AND 6:00 p.m. to 9:00 p.m.</p>
                             </div>
                         </div>
                     </div>
@@ -105,7 +140,7 @@ function Appointment() {
                             <div className="col-lg-12 d-flex justify-content-center aos-init aos-animate" data-aos="fade-up">
                                 <ul id="portfolio-flters">
                                     {Object.keys(clinicTimeSlots).map((clinicLocation) => {
-                                        return <li key={clinicLocation} className={clinicLocation === selectedClinicLocation? "filter-active": ""} onClick={ () => handleClinicChange(clinicLocation)}>{clinicLocation} clinic</li>
+                                        return <li key={clinicLocation} className={clinicLocation === selectedClinicLocation? "filter-active": ""} onClick={ () => handleClinicChange(clinicLocation)}>{clinicLocation === ONLINE_CONSULTATION ? clinicLocation : `${clinicLocation} clinic`}</li>
                                     })}
                                 </ul>
                             </div>
@@ -114,10 +149,13 @@ function Appointment() {
                             <input type="text" className="form-control" name="patientName" id="patientName" placeholder="Patient's Name" onChange={handleNameChange} value={patientName}/>
                             {patientNameError && <span style={{ color: 'red' }}>{patientNameError}</span>}
                         </div>
+                        <div className="form-group mt-2 mb-2">
+                            <textarea className="form-control" name="problemDescription" id="problemDescription" rows="3" placeholder="Briefly describe your problem (optional)" onChange={(e) => setProblemDescription(e.target.value)} value={problemDescription}></textarea>
+                        </div>
                         <div className="row">
                             <div className="row col-md-6 mb-4 justify-content-center">
                                 <p style={{'textAlign':'center'}}><b>Select Date</b></p>
-                                <Calendar setSelectedDate={setSelectedDate} selectedDate={selectedDate}/>
+                                <Calendar setSelectedDate={setSelectedDate} selectedDate={selectedDate} allowSunday={selectedClinicLocation === ONLINE_CONSULTATION}/>
                             </div>
                             <div className="row col-md-6 mb-4 justify-content-center">
                                 <p style={{'textAlign':'center'}}><b>Select Time</b></p>
@@ -126,7 +164,7 @@ function Appointment() {
                             </div>
                         </div>
                     </div>
-                    <div className="text-center"><button type="submit">Make appointment</button></div>
+                    <div className="text-center"><button type="submit">{selectedClinicLocation === ONLINE_CONSULTATION ? 'Book online consultation' : 'Make appointment'}</button></div>
                 </form>
             </section>
         </main>
