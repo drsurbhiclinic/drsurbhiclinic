@@ -1,4 +1,5 @@
 module.exports = {
+    'SITE_URL': 'https://drsurbhigynaeclinic.in',
     'SERVICES': [
         {
             imgUrl:'assets/img/antenatalCare.jpg',

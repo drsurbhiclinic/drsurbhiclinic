@@ -102,13 +102,13 @@ function Appointment() {
     
     return (
         <main id="main">
-            <MetaDecorator title="Dr Surbhi Clinic - Appointment" description="Book an appointment with Dr Surbhi at the Palam Clinic Mon - Sat 11:00 a.m to 3 p.m and 5:00 p.m. to 9:00 p.m., at Dwarka Clinic Mon - Sat 9:00 a.m. to 10 a.m., or book a 30-minute online consultation any day from 10 a.m. to 10 p.m."/>
+            <MetaDecorator title="Book an Appointment | Dr. Surbhi Rustagi" description="Book an appointment with Dr Surbhi at the Palam Clinic Mon - Sat 11:00 a.m to 3 p.m and 5:00 p.m. to 9:00 p.m., at Dwarka Clinic Mon - Sat 9:00 a.m. to 10 a.m., or book a 30-minute online consultation any day from 10 a.m. to 10 p.m." path="/appointment"/>
             {/* ======= Breadcrumbs ======= */}
             <section id="breadcrumbs" className="breadcrumbs">
                 <div className="breadcrumb-hero">
                     <div className="container">
                         <div className="breadcrumb-hero">
-                        <h2>Make an Appointment or Book an Online Consultation through WhatsApp</h2><br/>
+                        <h1>Make an Appointment or Book an Online Consultation through WhatsApp</h1><br/>
                         <div className="row">
                             <div className="col-md-6">
                                 <p><b>321, Naval Technical Officers' CGHS Ltd, Dwarka sector 21, Delhi - 11007</b></p>

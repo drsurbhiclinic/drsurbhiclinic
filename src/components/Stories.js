@@ -7,14 +7,15 @@ function Stories() {
   return (
     <main id="main">
       <MetaDecorator
-        title="Patient Stories | Dr. Surbhi Rustagi"
+        title="Patient Stories & Reviews | Dr. Surbhi Rustagi"
         description="Read real patient stories from Dr. Surbhi Rustagi's gynecology practice, including complex endometriosis and pelvic pain cases."
+        path="/stories"
       />
 
       <section id="breadcrumbs" className="breadcrumbs">
         <div className="breadcrumb-hero">
           <div className="container">
-            <h2>Patient Stories</h2>
+            <h1>Patient Stories</h1>
             <p>
               Dr. Surbhi has worked on many complex cases in her career. Here are some of the most interesting cases and surgeries.
             </p>
@@ -39,11 +40,11 @@ function Stories() {
                 >
                   <img src="/assets/img/cysts.jpg" alt="Severe endometriosis treatment case study" className="img-fluid" />
                 </Link>
-                <h3 className="entry-title">
+                <h2 className="entry-title">
                   <Link to="/stories/severe-endometriosis-avoiding-hysterectomy">
                     A Patient's Journey: Treating Severe Endometriosis While Preserving Her Uterus
                   </Link>
-                </h3>
+                </h2>
                 <div className="entry-meta">
                   <span>Patient Story</span>
                   <span className="ms-3">Severe Endometriosis</span>

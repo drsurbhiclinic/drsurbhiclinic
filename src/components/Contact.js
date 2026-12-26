@@ -3,13 +3,13 @@ import MetaDecorator from "./MetaDecorator";
 function Contact(){
     return (
         <main id="main">
-            <MetaDecorator title="Dr Surbhi Clinic - Contact Us" description="Contact us at +91 9871051252. We have two locations in West Delhi. For queries regarding appointments and online consultations, Dr. Surbhi is also available on Whatsapp."/>
+            <MetaDecorator title="Contact Dr. Surbhi Rustagi | Gynaecologist in Delhi" description="Contact us at +91 9871051252. We have two locations in West Delhi. For queries regarding appointments and online consultations, Dr. Surbhi is also available on Whatsapp." path="/contact"/>
             {/* ======= Breadcrumbs ======= */}
             <section id="breadcrumbs" className="breadcrumbs">
             <div className="breadcrumb-hero">
                 <div className="container">
                 <div className="breadcrumb-hero">
-                    <h2>Contact us at +91 9871051252</h2>
+                    <h1>Contact us at +91 9871051252</h1>
                     <p>We have <b><i>two locations</i></b> in West Delhi. For queries regarding appointments and online consultations, Dr. Surbhi is also available on Whatsapp.</p>
                 </div>
                 </div>
@@ -41,7 +41,7 @@ function Contact(){
                     <div className="info">
                     <div className="address">
                         <i className="bi bi-geo-alt"></i>
-                        <h4>Location:</h4>
+                        <h2>Location:</h2>
                         <p>D-116 Raj Nagar-2, Palam Colony, New Delhi - 110077</p> 
                         <p> <b> or </b> </p>
                         <p>321, Naval Technical Officers CGHS Ltd, Opposite Taj Vivanta, Dwarka sector 21, New Delhi - 110077</p>
@@ -49,13 +49,13 @@ function Contact(){
 
                     <div className="email">
                         <i className="bi bi-envelope"></i>
-                        <h4>Email:</h4>
+                        <h2>Email:</h2>
                         <p>drsurbhirustagiclinic@gmail.com</p>
                     </div>
 
                     <div className="phone">
                         <i className="bi bi-phone"></i>
-                        <h4>Call:</h4>
+                        <h2>Call:</h2>
                         <p> +91 9871051252 </p>
                     </div>
 

@@ -1,8 +1,14 @@
 import Stats from "./Stats"
+import MetaDecorator from "./MetaDecorator";
 
 function Home() {
     return (
         <>
+        <MetaDecorator
+            title="Dr. Surbhi Rustagi | Gynaecologist in Delhi"
+            description="Welcome to the best gynae clinic in Palam. We are known for maximum normal deliveries and infertility treatment."
+            path="/"
+        />
         <section id="hero">
             <div className="hero-container" data-aos="fade-up">
                 <h1>Welcome to Dr Surbhi's Clinic</h1>
@@ -19,7 +25,7 @@ function Home() {
                 <div className="row">
 
                 <div className="col-lg-6 align-self-baseline position-relative">
-                    <img src="assets/img/drsurbhi.jpeg" className="img-fluid" alt=""/>
+                    <img src="assets/img/drsurbhi.jpeg" className="img-fluid" alt="Dr. Surbhi Rustagi, Obstetrician and Gynaecologist"/>
                 </div>
 
                 <div className="col-lg-6 pt-3 pt-lg-0 content">

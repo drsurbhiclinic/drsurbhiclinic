@@ -1,9 +1,11 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { Link, Navigate, useParams } from 'react-router-dom';
+import MetaDecorator from './MetaDecorator';
 import '../css/storyDetail.css';
 
 const storySlug = 'severe-endometriosis-avoiding-hysterectomy';
+const storyDescription = "See how Dr. Surbhi helped a 40-year-old patient overcome severe endometriosis and a hidden pelvic infection without removing her uterus.";
 
 function StoryDetail() {
   const { slug } = useParams();
@@ -14,12 +16,13 @@ function StoryDetail() {
 
   return (
     <main id="main">
+      <MetaDecorator
+        title="Severe Endometriosis Case Study: Avoiding Hysterectomy & Ending Pain | Dr. Surbhi"
+        description={storyDescription}
+        path={`/stories/${storySlug}`}
+        image="assets/img/cysts.jpg"
+      />
       <Helmet>
-        <title>Severe Endometriosis Case Study: Avoiding Hysterectomy &amp; Ending Pain | Dr. Surbhi</title>
-        <meta
-          name="description"
-          content="See how Dr. Surbhi helped a 40-year-old patient overcome severe endometriosis and a hidden pelvic infection without removing her uterus."
-        />
         <meta
           name="keywords"
           content="severe endometriosis pain relief, bilateral chocolate cysts treatment, avoiding hysterectomy, chronic pelvic pain specialist"
@@ -29,7 +32,7 @@ function StoryDetail() {
       <section id="breadcrumbs" className="breadcrumbs">
         <div className="breadcrumb-hero">
           <div className="container">
-            <h2>Patient Story</h2>
+            <p className="breadcrumb-eyebrow">Patient Story</p>
             <p>Real experiences. Thoughtful care. Lasting recovery.</p>
           </div>
         </div>
@@ -94,7 +97,7 @@ function StoryDetail() {
                     </div>
                   </div>
 
-                  <h3><i className="bi bi-exclamation-circle"></i> A Pain That Wouldn't Go Away</h3>
+                  <h2><i className="bi bi-exclamation-circle"></i> A Pain That Wouldn't Go Away</h2>
                   <p>
                     A 40-year-old mother of two visited Dr. Surbhi with constant lower belly pain. Her periods were very painful, and even on ordinary days she felt a persistent heaviness and relied on painkillers every few days to get through the month.
                   </p>
@@ -108,7 +111,7 @@ function StoryDetail() {
                     Once the three months ended, however, the pain returned and medication was no longer enough to manage it. With her family already complete and the pain significantly affecting her daily life, Dr. Surbhi and the patient discussed surgery — a hysterectomy along with removal of both cysts — as an option for lasting relief.
                   </p>
 
-                  <h3><i className="bi bi-exclamation-triangle"></i> An Unexpected Finding During Surgery</h3>
+                  <h2><i className="bi bi-exclamation-triangle"></i> An Unexpected Finding During Surgery</h2>
                   <p>
                     Once surgery began, Dr. Surbhi found that scar tissue had fused the uterus to the bladder, intestines, and abdominal wall, which meant removing it carried a higher risk to those organs.
                   </p>
@@ -116,7 +119,7 @@ function StoryDetail() {
                     The surgical team paused to carefully weigh the safest way to proceed for the patient.
                   </p>
 
-                  <h3><i className="bi bi-lightbulb"></i> Reassessing the Safest Approach</h3>
+                  <h2><i className="bi bi-lightbulb"></i> Reassessing the Safest Approach</h2>
                   <p>
                     After weighing the risks, Dr. Surbhi chose a different surgical approach from the front of the pelvis, working carefully to protect the bladder and intestines.
                   </p>
@@ -124,7 +127,7 @@ function StoryDetail() {
                     A small, targeted incision revealed a pocket of infection that had not shown up on any earlier scan, and which was likely contributing to the patient's ongoing pain. Dr. Surbhi drained and cleaned the area thoroughly, without affecting the surrounding organs.
                   </p>
 
-                  <h3><i className="bi bi-check-circle"></i> The Outcome</h3>
+                  <h2><i className="bi bi-check-circle"></i> The Outcome</h2>
                   <p>
                     Recovery went smoothly, and the patient's pain eased soon after surgery. After a short, three-month course of follow-up medication, scans showed the cysts had resolved.
                   </p>
