@@ -14,14 +14,14 @@ function Navbar() {
         <header id="header" className="fixed-top d-flex align-items-center">
             <div className="container d-flex align-items-center justify-content-between">
             <div className="logo">
-                <h1 className="text-light">
+                <p className="text-light">
                     <a href="/">
-                        <span style={{marginRight : "10px"}}> 
-                            <img src="assets/img/logo.png" alt="logo" />
+                        <span style={{marginRight : "10px"}}>
+                            <img src="assets/img/logo.png" alt="Dr Surbhi Rustagi clinic logo" />
                         </span>
                         Dr Surbhi Rustagi
                     </a>
-                </h1>
+                </p>
             </div>
             <nav id="navbar" className="navbar">
                 <ul>

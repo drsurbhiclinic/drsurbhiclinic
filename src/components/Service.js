@@ -8,7 +8,7 @@ function Service({title, imgUrl, description}) {
                     </div>
                     {/* <div className="icon"><img src="assets/img/features-1.jpg"/></div> */}
                     <div className="service-card-content">
-                        <h4 className="title">{title}</h4>
+                        <h3 className="title">{title}</h3>
                         <p className="description">{description}</p>
                     </div>
                 </div>

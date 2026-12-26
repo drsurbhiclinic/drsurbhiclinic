@@ -2,6 +2,12 @@
   padding: 40px 45px 45px;
 }
 
+.breadcrumb-eyebrow {
+  font-size: 32px;
+  font-weight: 500;
+  margin-bottom: 0;
+}
+
 .patient-story-detail .entry-img {
   max-height: none;
   margin: 0 0 10px 0;
@@ -111,7 +117,9 @@
   color: #3c4133;
 }
 
-.patient-story-detail .entry-content h3 {
+.patient-story-detail .entry-content h2 {
+  font-size: 22px;
+  font-weight: bold;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -119,7 +127,7 @@
   margin-bottom: 14px;
 }
 
-.patient-story-detail .entry-content h3 i {
+.patient-story-detail .entry-content h2 i {
   display: inline-flex;
   align-items: center;
   justify-content: center;

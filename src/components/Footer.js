@@ -6,12 +6,12 @@ function Footer() {
         <div className="row">
 
           <div className="col-lg-3 col-md-6 footer-info">
-            <h3>About</h3>
+            <h2>About</h2>
             <p> Dr. Surbhi Rustagi is a specialist in Obstetrics and Gynaecology practicing in West Delhi</p>
           </div>
 
           <div className="col-lg-3 col-md-6 footer-links">
-            <h4>Useful Links</h4>
+            <h3>Useful Links</h3>
             <ul>
               <li><a href="/home">Home</a></li>
               <li><a href="/about">About us</a></li>
@@ -21,7 +21,7 @@ function Footer() {
           </div>
 
           <div className="col-lg-3 col-md-6 footer-contact">
-            <h4>Contact Us</h4>
+            <h3>Contact Us</h3>
             <p>
               D-116 Raj Nagar-2 <br/>
               Palam Colony <br/>
@@ -41,7 +41,7 @@ function Footer() {
           </div>
 
           <div className="col-lg-3 col-md-6 footer-newsletter">
-            <h4>Make an enquiry</h4>
+            <h3>Make an enquiry</h3>
             <p> Have any questions? </p>
             <p> <a href="/contact"> Reach out to us </a> </p>
           </div>
